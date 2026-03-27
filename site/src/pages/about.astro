@@ -1,0 +1,117 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import StructuredData from '../components/StructuredData.astro';
+
+const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL || '#contact';
+---
+
+<Base
+  title="About Iva Vukovic — IVX Studio"
+  description="Iva Vukovic is an architect and AI workshop facilitator helping architecture firms navigate the AI transition with confidence."
+>
+  <StructuredData type="about" slot="head" />
+  <Nav />
+
+  <!-- Hero -->
+  <section class="bg-brand-midnight grain-overlay pt-36 pb-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="rule-bronze block w-12"></span>
+        <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">About</span>
+      </div>
+      <h1 class="heading-display text-5xl lg:text-6xl text-brand-sand max-w-2xl">
+        An architect who speaks<br />
+        <em class="not-italic text-brand-clay">both languages.</em>
+      </h1>
+    </div>
+  </section>
+
+  <!-- Main content -->
+  <section class="bg-brand-sand py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+          <!-- Photo placeholder -->
+          <div class="aspect-[3/4] bg-brand-midnight/10 mb-6 flex items-center justify-center border border-brand-pewter/20">
+            <div class="text-center p-8">
+              <div class="w-16 h-16 mx-auto mb-4 bg-brand-bronze/20 flex items-center justify-center rounded-full">
+                <svg width="32" height="32" viewBox="0 0 28 28" fill="none"><line x1="2" y1="2" x2="26" y2="26" stroke="#A38C5E" stroke-width="2" stroke-linecap="round"/><line x1="26" y1="2" x2="2" y2="26" stroke="#A38C5E" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <p class="text-xs text-brand-pewter tracking-wide">Photo of Iva</p>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <p class="font-display text-xl text-brand-midnight">Iva Vukovic</p>
+            <p class="text-sm text-brand-bronze">AI in Architecture Workshop Facilitator</p>
+            <p class="text-sm text-brand-pewter">IVX Studio</p>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-brand-pewter/30 space-y-3">
+            <a href="https://www.linkedin.com/in/ivavukovic/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm text-brand-midnight/60 hover:text-brand-bronze transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+            <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-sm text-brand-midnight/60 hover:text-brand-bronze transition-colors">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Book a Call
+            </a>
+          </div>
+        </aside>
+
+        <!-- Bio content -->
+        <div class="lg:col-span-2 prose-ivx">
+          <h2>Background</h2>
+          <p>
+            Iva Vukovic is an architect with years of professional practice experience across residential and commercial projects. She observed firsthand the industry's slow and often uncertain approach to emerging technology — and recognised a significant gap between what AI tools can offer architecture firms and the confidence firm leaders have to evaluate and adopt them.
+          </p>
+          <p>
+            Rather than watching this gap widen, she built IVX Studio to bridge it directly — through hands-on, in-person workshops designed specifically for architecture firm owners and decision makers.
+          </p>
+
+          <h2>Philosophy</h2>
+          <p>
+            Iva's approach is grounded in architectural thinking: rigorous, spatial, systems-oriented. She doesn't believe in overwhelming firms with every AI tool on the market. Instead, she helps principals understand the underlying patterns — what AI is structurally capable of, where it still fails, and how to make principled decisions about adoption.
+          </p>
+          <p>
+            Her workshops are practical before they are theoretical. Every session includes real tools, real workflows, and real decisions architecture firms face today.
+          </p>
+
+          <h2>Expertise</h2>
+          <ul>
+            <li>AI tool evaluation for architectural practice</li>
+            <li>Workflow automation and design process integration</li>
+            <li>Digital transformation strategy for AEC firms</li>
+            <li>Change management and team adoption leadership</li>
+            <li>Generative design, computational workflows, and AI-assisted visualisation</li>
+          </ul>
+
+          <h2>Workshops</h2>
+          <p>
+            IVX Studio offers three workshop formats — from a half-day introduction to a multi-day leadership programme — all delivered in-person at your firm's offices. Every workshop is tailored to your practice's size, specialisation, and current digital maturity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand-bronze py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row items-center justify-between gap-8">
+      <div>
+        <h2 class="heading-display text-3xl text-brand-midnight mb-2">Ready to work with Iva?</h2>
+        <p class="text-brand-midnight/70 text-sm">Start with a 30-minute discovery call — no commitment, just clarity.</p>
+      </div>
+      <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="shrink-0 bg-brand-midnight text-brand-sand text-sm tracking-widest uppercase px-8 py-4 hover:bg-brand-midnight/80 transition-colors">
+        Book a Discovery Call →
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

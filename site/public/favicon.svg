@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" fill="#1F2A44"/>
+  <line x1="4" y1="4" x2="28" y2="28" stroke="#A38C5E" stroke-width="3" stroke-linecap="round"/>
+  <line x1="28" y1="4" x2="4" y2="28" stroke="#A38C5E" stroke-width="3" stroke-linecap="round"/>
+</svg>

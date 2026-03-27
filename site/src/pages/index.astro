@@ -1,0 +1,310 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import WorkshopCard from '../components/WorkshopCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import StructuredData from '../components/StructuredData.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { getAllWorkshops, getAllBlogPosts } from '../lib/sanity';
+
+const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL || '#contact';
+
+let workshops: any[] = [];
+let posts: any[] = [];
+try {
+  [workshops, posts] = await Promise.all([getAllWorkshops(), getAllBlogPosts()]);
+} catch {
+  // Renders with placeholder content if Sanity is not yet configured
+}
+
+const featuredWorkshops = workshops.slice(0, 3);
+const recentPosts = posts.slice(0, 3);
+---
+
+<Base
+  title="IVX Studio — AI in Architecture Workshops"
+  description="Future-proof your architecture firm with Iva Vukovic's AI in Architecture workshops. In-person training for firm owners and decision makers."
+>
+  <StructuredData type="homepage" slot="head" />
+  <Nav />
+
+  <!-- HERO -->
+  <section class="grain-overlay relative min-h-screen bg-brand-midnight flex items-center overflow-hidden">
+    <!-- Background geometry -->
+    <div class="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-32 -right-32 w-[600px] h-[600px] rounded-full border border-brand-bronze/10 opacity-40"></div>
+      <div class="absolute -bottom-48 -left-48 w-[700px] h-[700px] rounded-full border border-brand-bronze/8 opacity-30"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full border border-brand-bronze/5"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-28 pb-20">
+      <div class="max-w-3xl">
+        <!-- Eyebrow -->
+        <div class="flex items-center gap-4 mb-8">
+          <span class="rule-bronze block w-12"></span>
+          <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">AI in Architecture</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="heading-display text-5xl sm:text-6xl lg:text-7xl text-brand-sand mb-6">
+          Is Your Firm<br />
+          <em class="not-italic text-brand-bronze">AI-Ready?</em>
+        </h1>
+
+        <!-- Sub-headline -->
+        <p class="text-brand-sand/70 text-lg lg:text-xl leading-relaxed max-w-xl mb-10">
+          In-person workshops for architecture firm owners and decision makers. Learn to lead AI integration — practically, confidently, and on your terms.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a
+            href={calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-brand-bronze text-brand-midnight text-sm font-medium tracking-widest uppercase px-8 py-4 hover:bg-brand-clay transition-colors"
+          >
+            Book a Discovery Call
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a
+            href="/workshops"
+            class="inline-flex items-center justify-center border border-brand-sand/30 text-brand-sand text-sm tracking-widest uppercase px-8 py-4 hover:border-brand-bronze hover:text-brand-bronze transition-colors"
+          >
+            View Workshops
+          </a>
+        </div>
+
+        <!-- Social proof -->
+        <div class="flex items-center gap-6 mt-12 pt-12 border-t border-brand-sand/10">
+          <div>
+            <p class="text-brand-bronze text-2xl font-display">50+</p>
+            <p class="text-brand-sand/50 text-xs tracking-wide">Firms Trained</p>
+          </div>
+          <div class="h-8 w-px bg-brand-sand/10"></div>
+          <div>
+            <p class="text-brand-bronze text-2xl font-display">3</p>
+            <p class="text-brand-sand/50 text-xs tracking-wide">Workshop Formats</p>
+          </div>
+          <div class="h-8 w-px bg-brand-sand/10"></div>
+          <div>
+            <p class="text-brand-bronze text-2xl font-display">100%</p>
+            <p class="text-brand-sand/50 text-xs tracking-wide">In-Person</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU GAIN -->
+  <section class="bg-brand-sand py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Why IVX Studio</span>
+          <h2 class="heading-display text-4xl lg:text-5xl text-brand-midnight mt-4 mb-6">
+            AI is reshaping architecture.<br />
+            <span class="text-brand-clay">Who leads that change</span><br />
+            in your firm?
+          </h2>
+          <p class="text-brand-midnight/60 leading-relaxed mb-6">
+            Most architecture firms know AI is coming — but principals are unsure where to start, what to trust, and how to lead adoption without disrupting their practice.
+          </p>
+          <p class="text-brand-midnight/60 leading-relaxed">
+            Iva Vukovic's workshops give you and your leadership team the clarity, vocabulary, and confidence to drive this transition — not react to it.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {[
+            { label: 'Practical AI Literacy', desc: "Understand what AI tools do, what they don't, and which are worth your firm's attention." },
+            { label: 'Leadership Confidence', desc: 'Leave able to make AI decisions with clarity — not FOMO or vendor pressure.' },
+            { label: 'Firm-Wide Adoption', desc: 'A roadmap your team can actually implement, not a slide deck to file away.' },
+            { label: 'Competitive Edge', desc: 'Position your firm as an AI-forward studio before your competition does.' },
+          ].map(({ label, desc }) => (
+            <div class="border-l-2 border-brand-bronze pl-5 py-1">
+              <p class="font-display text-lg text-brand-midnight mb-2">{label}</p>
+              <p class="text-sm text-brand-midnight/55 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSHOPS -->
+  <section class="bg-brand-midnight py-24 lg:py-32 grain-overlay">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
+        <div>
+          <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Workshop Formats</span>
+          <h2 class="heading-display text-4xl text-brand-sand mt-3">Find your format</h2>
+        </div>
+        <a href="/workshops" class="text-brand-bronze text-sm tracking-wide hover:text-brand-clay transition-colors mt-4 sm:mt-0">
+          All Workshops →
+        </a>
+      </div>
+
+      {featuredWorkshops.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {featuredWorkshops.map((w) => (
+            <WorkshopCard
+              title={w.title}
+              slug={w.slug.current}
+              format={w.format}
+              duration={w.duration}
+              excerpt={w.excerpt}
+              coverImageUrl={w.coverImageUrl}
+              pricing={w.pricing}
+              availability={w.availability}
+            />
+          ))}
+        </div>
+      ) : (
+        <!-- Placeholder workshop cards when Sanity is not yet configured -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[
+            { title: 'AI Foundations for Architects', format: 'Half-Day', duration: '4 hours', desc: "The essentials: what AI is, what it's not, and where it fits in your practice right now." },
+            { title: 'AI Integration Workshop', format: 'Full-Day', duration: '8 hours', desc: 'Hands-on with your team. Evaluate tools, map workflows, and build a 90-day adoption plan.' },
+            { title: 'AI Leadership Programme', format: 'Multi-Day', duration: '2–3 days', desc: 'A comprehensive programme for firm leadership: strategy, culture change, and long-term positioning.' },
+          ].map((w) => (
+            <div class="bg-brand-sand border border-brand-pewter/30 p-7">
+              <span class="text-xs tracking-widest uppercase text-brand-bronze font-mono">{w.format} · {w.duration}</span>
+              <h3 class="font-display text-2xl text-brand-midnight mt-3 mb-3">{w.title}</h3>
+              <p class="text-sm text-brand-midnight/60 leading-relaxed mb-5">{w.desc}</p>
+              <a href="/contact" class="text-sm text-brand-bronze hover:text-brand-midnight transition-colors">Enquire →</a>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ABOUT IVA TEASER -->
+  <section class="bg-brand-sand py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div class="order-2 lg:order-1">
+          <span class="text-brand-clay text-xs tracking-widest uppercase font-mono">About Iva Vukovic</span>
+          <h2 class="heading-display text-4xl lg:text-5xl text-brand-midnight mt-4 mb-6">
+            An architect who speaks both languages.
+          </h2>
+          <p class="text-brand-midnight/60 leading-relaxed mb-4">
+            Iva Vukovic brings a rare combination: deep architectural practice knowledge and hands-on AI expertise. She's not a tech consultant repackaging theory — she understands the realities of running a firm, managing projects, and leading a creative team.
+          </p>
+          <p class="text-brand-midnight/60 leading-relaxed mb-8">
+            Her workshops are designed for how architects actually think: visually, spatially, systematically.
+          </p>
+          <a href="/about" class="inline-flex items-center gap-2 text-brand-bronze text-sm tracking-wide hover:text-brand-midnight transition-colors">
+            Learn more about Iva
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Quote card -->
+        <div class="order-1 lg:order-2">
+          <blockquote class="bg-brand-midnight text-brand-sand p-10 relative">
+            <div class="absolute top-0 left-8 w-8 h-1 bg-brand-clay"></div>
+            <p class="font-display text-2xl font-normal leading-relaxed mb-6">
+              "Architecture firms that lead AI adoption don't just survive disruption — they define what comes next."
+            </p>
+            <footer class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-full bg-brand-bronze/20 flex items-center justify-center">
+                <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><line x1="2" y1="2" x2="26" y2="26" stroke="#A38C5E" stroke-width="2" stroke-linecap="round"/><line x1="26" y1="2" x2="2" y2="26" stroke="#A38C5E" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <p class="text-brand-sand text-sm font-medium">Iva Vukovic</p>
+                <p class="text-brand-sand/50 text-xs">IVX Studio</p>
+              </div>
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAD MAGNET -->
+  <section class="bg-brand-bronze py-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+        <div>
+          <p class="text-brand-midnight text-xs tracking-widest uppercase font-mono mb-3">Free Resource</p>
+          <h2 class="heading-display text-3xl text-brand-midnight mb-2">
+            AI Readiness Checklist<br />for Architecture Firms
+          </h2>
+          <p class="text-brand-midnight/70 text-sm max-w-md">
+            A practical framework to assess where your firm stands today and identify your highest-leverage first moves.
+          </p>
+        </div>
+        <a
+          href="/resources"
+          class="shrink-0 inline-flex items-center gap-3 bg-brand-midnight text-brand-sand text-sm tracking-widest uppercase px-8 py-4 hover:bg-brand-midnight/80 transition-colors"
+        >
+          Download Free
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v9M4 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG PREVIEW -->
+  {recentPosts.length > 0 && (
+    <section class="bg-brand-sand py-24 lg:py-32">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12">
+          <div>
+            <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Insights</span>
+            <h2 class="heading-display text-4xl text-brand-midnight mt-3">From the studio</h2>
+          </div>
+          <a href="/blog" class="text-brand-bronze text-sm tracking-wide hover:text-brand-clay transition-colors mt-4 sm:mt-0">
+            All Articles →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {recentPosts.map((post) => (
+            <BlogCard
+              title={post.title}
+              slug={post.slug.current}
+              excerpt={post.excerpt}
+              coverImageUrl={post.coverImageUrl}
+              publishedAt={post.publishedAt}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- CONTACT CTA -->
+  <section class="bg-brand-midnight grain-overlay py-24 lg:py-32" id="contact">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div>
+          <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Get in Touch</span>
+          <h2 class="heading-display text-4xl lg:text-5xl text-brand-sand mt-4 mb-6">
+            Let's talk about<br />your firm's future.
+          </h2>
+          <p class="text-brand-sand/60 leading-relaxed mb-8">
+            Tell us about your practice and what you're trying to achieve. Iva responds to every inquiry personally within 48 hours.
+          </p>
+          <a
+            href={calendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 border border-brand-bronze text-brand-bronze text-sm tracking-wide px-6 py-3 hover:bg-brand-bronze hover:text-brand-midnight transition-colors"
+          >
+            Or book a call directly →
+          </a>
+        </div>
+
+        <div>
+          <ContactForm formId="homepage-contact" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

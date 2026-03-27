@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+@theme {
+  /* === IVX Studio Brand Colors === */
+  --color-brand-midnight: #1F2A44;
+  --color-brand-sand: #F5F3EF;
+  --color-brand-pewter: #A9A9A9;
+  --color-brand-clay: #C9A28C;
+  --color-brand-bronze: #A38C5E;
+
+  /* === Typography === */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  /* === Spacing scale === */
+  --spacing-section: 6rem;
+  --spacing-section-lg: 9rem;
+
+  /* === Transitions === */
+  --ease-brand: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* === Base resets === */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-brand-sand);
+  color: var(--color-brand-midnight);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+
+/* === Grain texture overlay (applied to dark sections) === */
+.grain-overlay {
+  position: relative;
+}
+.grain-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* === Bronze rule divider === */
+.rule-bronze {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #A38C5E 20%, #A38C5E 80%, transparent);
+  opacity: 0.6;
+}
+
+/* === Display headings === */
+.heading-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* === Portable text prose === */
+.prose-ivx h2 {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 400;
+  color: var(--color-brand-midnight);
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.prose-ivx h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.prose-ivx p {
+  margin-bottom: 1.25rem;
+  color: #3a4460;
+}
+.prose-ivx ul {
+  list-style: none;
+  padding: 0;
+}
+.prose-ivx ul li::before {
+  content: "—";
+  color: var(--color-brand-bronze);
+  margin-right: 0.5rem;
+}
+.prose-ivx a {
+  color: var(--color-brand-bronze);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* === Focus ring === */
+:focus-visible {
+  outline: 2px solid var(--color-brand-bronze);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-sand);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-brand-pewter);
+  border-radius: 3px;
+}

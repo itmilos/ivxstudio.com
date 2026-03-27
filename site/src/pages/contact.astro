@@ -1,0 +1,80 @@
+---
+export const prerender = true;
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL || '#';
+---
+
+<Base
+  title="Contact — IVX Studio"
+  description="Get in touch with Iva Vukovic to discuss AI in Architecture workshops for your firm. Iva responds personally within 48 hours."
+>
+  <Nav />
+
+  <section class="bg-brand-midnight grain-overlay pt-36 pb-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="rule-bronze block w-12"></span>
+        <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Contact</span>
+      </div>
+      <h1 class="heading-display text-5xl lg:text-6xl text-brand-sand">
+        Let's talk about<br />
+        <em class="not-italic text-brand-clay">your firm's future.</em>
+      </h1>
+    </div>
+  </section>
+
+  <section class="bg-brand-sand py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+        <div>
+          <p class="text-brand-midnight/60 leading-relaxed mb-8">
+            Whether you're curious about one specific workshop format or want to discuss a multi-session programme for your entire leadership team — reach out. Iva responds to every inquiry personally.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-brand-bronze/10 flex items-center justify-center shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A38C5E" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-brand-midnight mb-1">Book a discovery call</p>
+                <p class="text-sm text-brand-midnight/55">Prefer to talk? Book a 30-minute call directly with Iva via Calendly.</p>
+                <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="text-brand-bronze text-sm hover:text-brand-midnight transition-colors mt-1 inline-block">Schedule now →</a>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-brand-bronze/10 flex items-center justify-center shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A38C5E" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-brand-midnight mb-1">Email directly</p>
+                <a href="mailto:hello@ivxstudio.com" class="text-brand-bronze text-sm hover:text-brand-midnight transition-colors">hello@ivxstudio.com</a>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-brand-bronze/10 flex items-center justify-center shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A38C5E" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-medium text-brand-midnight mb-1">Response time</p>
+                <p class="text-sm text-brand-midnight/55">Iva responds personally within 48 hours.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <ContactForm formId="contact-page-form" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

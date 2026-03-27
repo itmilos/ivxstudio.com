@@ -1,0 +1,122 @@
+---
+export const prerender = false;
+export const headers = { 'Cache-Control': 's-maxage=300, stale-while-revalidate=3600' };
+
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { getBlogPostBySlug } from '../../lib/sanity';
+
+const { slug } = Astro.params;
+const post = await getBlogPostBySlug(slug!).catch(() => null);
+
+if (!post) return Astro.redirect('/blog', 302);
+
+const dateStr = post.publishedAt
+  ? new Date(post.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  : null;
+
+function renderBody(body: any[]): string {
+  if (!Array.isArray(body)) return '';
+  return body
+    .map((block) => {
+      if (block._type !== 'block') return '';
+      const text = block.children?.map((c: any) => c.text).join('') ?? '';
+      const style = block.style || 'normal';
+      if (style === 'h2') return `<h2>${text}</h2>`;
+      if (style === 'h3') return `<h3>${text}</h3>`;
+      if (style === 'blockquote') return `<blockquote>${text}</blockquote>`;
+      return `<p>${text}</p>`;
+    })
+    .join('');
+}
+---
+
+<Base
+  title={post.seoTitle || `${post.title} — IVX Studio`}
+  description={post.seoDescription || post.excerpt}
+  ogImage={post.coverImageUrl}
+  ogType="article"
+>
+  <StructuredData
+    type="blogPost"
+    data={{
+      title: post.title,
+      slug: post.slug?.current || slug,
+      excerpt: post.excerpt,
+      coverImageUrl: post.coverImageUrl,
+      publishedAt: post.publishedAt,
+      updatedAt: post._updatedAt,
+    }}
+    slot="head"
+  />
+  <Nav />
+
+  <!-- Hero -->
+  <section class="bg-brand-midnight grain-overlay pt-36 pb-16">
+    <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12">
+      <a href="/blog" class="text-brand-bronze text-xs tracking-widest uppercase font-mono hover:text-brand-clay transition-colors mb-8 inline-block">← Insights</a>
+
+      {dateStr && (
+        <time datetime={post.publishedAt} class="block text-brand-bronze/70 text-xs tracking-wide font-mono uppercase mb-4">{dateStr}</time>
+      )}
+
+      <h1 class="heading-display text-4xl lg:text-5xl text-brand-sand mb-6 leading-tight">{post.title}</h1>
+
+      {post.excerpt && (
+        <p class="text-brand-sand/65 text-lg leading-relaxed max-w-2xl">{post.excerpt}</p>
+      )}
+    </div>
+  </section>
+
+  <!-- Cover image -->
+  {post.coverImageUrl && (
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 -mt-6">
+      <img src={post.coverImageUrl} alt={post.title} class="w-full aspect-video object-cover" loading="eager" />
+    </div>
+  )}
+
+  <!-- Article body -->
+  <article class="bg-brand-sand py-16 lg:py-24">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+        <div class="lg:col-span-3">
+          <div class="prose-ivx" set:html={renderBody(post.body)} />
+
+          <!-- Author byline -->
+          <div class="mt-16 pt-8 border-t border-brand-pewter/30 flex items-center gap-5">
+            <div class="w-12 h-12 bg-brand-bronze/15 flex items-center justify-center rounded-full shrink-0">
+              <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><line x1="2" y1="2" x2="26" y2="26" stroke="#A38C5E" stroke-width="2" stroke-linecap="round"/><line x1="26" y1="2" x2="2" y2="26" stroke="#A38C5E" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-medium text-brand-midnight">Iva Vukovic</p>
+              <p class="text-xs text-brand-pewter">IVX Studio — AI in Architecture</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+          <div class="sticky top-24 space-y-6">
+            <div class="bg-brand-midnight text-brand-sand p-6">
+              <p class="text-xs tracking-widest uppercase text-brand-bronze font-mono mb-3">Work With Iva</p>
+              <p class="text-sm text-brand-sand/70 mb-4 leading-relaxed">Ready to bring AI into your practice?</p>
+              <a href="/workshops" class="block text-center bg-brand-bronze text-brand-midnight text-xs tracking-widest uppercase px-4 py-3 hover:bg-brand-clay transition-colors">
+                See Workshops
+              </a>
+            </div>
+
+            <div class="border border-brand-bronze/25 p-6">
+              <p class="text-xs tracking-widest uppercase text-brand-bronze font-mono mb-3">Free Resource</p>
+              <p class="text-sm text-brand-midnight font-medium mb-2">AI Readiness Checklist</p>
+              <a href="/resources" class="text-xs text-brand-bronze hover:text-brand-midnight transition-colors">Download Free →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <Footer />
+</Base>

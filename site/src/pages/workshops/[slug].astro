@@ -1,0 +1,172 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import StructuredData from '../../components/StructuredData.astro';
+import { getWorkshopBySlug, getAllWorkshops } from '../../lib/sanity';
+
+export const headers = {
+  'Cache-Control': 's-maxage=120, stale-while-revalidate=600',
+};
+
+const { slug } = Astro.params;
+const workshop = await getWorkshopBySlug(slug!).catch(() => null);
+
+if (!workshop) {
+  return Astro.redirect('/workshops', 302);
+}
+
+const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL || '/contact';
+const formatLabel: Record<string, string> = {
+  'half-day': 'Half-Day Intensive',
+  'full-day': 'Full-Day Workshop',
+  'multi-day': 'Multi-Day Programme',
+};
+---
+
+<Base
+  title={workshop.seoTitle || `${workshop.title} — IVX Studio`}
+  description={workshop.seoDescription || workshop.excerpt}
+  ogImage={workshop.coverImageUrl}
+  ogType="website"
+>
+  <StructuredData
+    type="workshop"
+    data={{
+      title: workshop.title,
+      slug: workshop.slug.current,
+      description: workshop.excerpt,
+      coverImageUrl: workshop.coverImageUrl,
+      pricing: workshop.pricing?.from,
+    }}
+    slot="head"
+  />
+  <Nav />
+
+  <!-- Hero -->
+  <section class="bg-brand-midnight grain-overlay pt-36 pb-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-4 mb-6">
+        <a href="/workshops" class="text-brand-bronze text-xs tracking-widest uppercase font-mono hover:text-brand-clay transition-colors">← Workshops</a>
+      </div>
+      <div class="max-w-2xl">
+        <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono mb-4 block">
+          {formatLabel[workshop.format] || workshop.format} · {workshop.duration}
+        </span>
+        <h1 class="heading-display text-4xl lg:text-6xl text-brand-sand mb-6">{workshop.title}</h1>
+        {workshop.excerpt && (
+          <p class="text-brand-sand/65 text-lg leading-relaxed">{workshop.excerpt}</p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Cover image -->
+  {workshop.coverImageUrl && (
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 -mt-8">
+      <img src={workshop.coverImageUrl} alt={workshop.title} class="w-full aspect-[21/9] object-cover" loading="eager" />
+    </div>
+  )}
+
+  <!-- Content -->
+  <section class="bg-brand-sand py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-16">
+
+        <!-- Main content -->
+        <div class="lg:col-span-2">
+
+          {/* Curriculum */}
+          {workshop.curriculum && (
+            <div class="mb-12">
+              <h2 class="font-display text-2xl text-brand-midnight mb-6">What You'll Cover</h2>
+              <div class="prose-ivx">
+                <!-- Portable text would render here — using a simple display for now -->
+                {Array.isArray(workshop.curriculum) && workshop.curriculum.map((block: any) => (
+                  block._type === 'block' && block.children?.map((child: any) => child.text).join('') ?
+                  <p>{block.children?.map((child: any) => child.text).join('')}</p> : null
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Deliverables */}
+          {workshop.deliverables?.length > 0 && (
+            <div class="mb-12">
+              <h2 class="font-display text-2xl text-brand-midnight mb-6">What You'll Leave With</h2>
+              <ul class="space-y-3">
+                {workshop.deliverables.map((item: string) => (
+                  <li class="flex items-start gap-3">
+                    <span class="text-brand-bronze mt-0.5 shrink-0">—</span>
+                    <span class="text-brand-midnight/70 text-sm leading-relaxed">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+          <div class="sticky top-24 space-y-6">
+            <!-- Booking card -->
+            <div class="bg-brand-midnight text-brand-sand p-8">
+              <div class="absolute-0 top-0 left-0 w-full h-1 bg-brand-bronze"></div>
+
+              <p class="text-xs tracking-widest uppercase text-brand-bronze font-mono mb-4">Workshop Details</p>
+
+              <div class="space-y-4 mb-6">
+                <div class="flex justify-between text-sm border-b border-brand-sand/10 pb-3">
+                  <span class="text-brand-sand/60">Format</span>
+                  <span class="text-brand-sand">{formatLabel[workshop.format] || workshop.format}</span>
+                </div>
+                <div class="flex justify-between text-sm border-b border-brand-sand/10 pb-3">
+                  <span class="text-brand-sand/60">Duration</span>
+                  <span class="text-brand-sand">{workshop.duration}</span>
+                </div>
+                <div class="flex justify-between text-sm border-b border-brand-sand/10 pb-3">
+                  <span class="text-brand-sand/60">Delivery</span>
+                  <span class="text-brand-sand">In-Person</span>
+                </div>
+                {workshop.pricing?.from && (
+                  <div class="flex justify-between text-sm pb-3">
+                    <span class="text-brand-sand/60">Investment</span>
+                    <span class="text-brand-sand font-medium">From ${workshop.pricing.from.toLocaleString()}</span>
+                  </div>
+                )}
+              </div>
+
+              {workshop.availability !== false ? (
+                <a
+                  href={workshop.bookingUrl || calendlyUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="block w-full text-center bg-brand-bronze text-brand-midnight text-sm tracking-widest uppercase px-6 py-4 hover:bg-brand-clay transition-colors mb-3"
+                >
+                  Book This Workshop
+                </a>
+              ) : (
+                <p class="text-center text-brand-sand/50 text-sm py-2 mb-3">Currently fully booked</p>
+              )}
+
+              <a href="/contact" class="block w-full text-center border border-brand-sand/20 text-brand-sand/70 text-sm tracking-wide px-6 py-3 hover:border-brand-bronze hover:text-brand-bronze transition-colors">
+                Ask a Question
+              </a>
+            </div>
+
+            <!-- Lead magnet teaser -->
+            <div class="border border-brand-bronze/30 p-6">
+              <p class="text-xs tracking-widest uppercase text-brand-bronze font-mono mb-3">Free Resource</p>
+              <p class="text-brand-midnight text-sm font-medium mb-2">AI Readiness Checklist</p>
+              <p class="text-xs text-brand-midnight/55 mb-4 leading-relaxed">Assess your firm's AI readiness before committing to a workshop.</p>
+              <a href="/resources" class="text-brand-bronze text-xs tracking-wide hover:text-brand-midnight transition-colors">Download Free →</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>

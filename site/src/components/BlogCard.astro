@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  excerpt?: string;
+  coverImageUrl?: string;
+  publishedAt?: string;
+}
+
+const { title, slug, excerpt, coverImageUrl, publishedAt } = Astro.props;
+
+const dateStr = publishedAt
+  ? new Date(publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+  : null;
+---
+
+<article class="group flex flex-col bg-brand-sand border border-brand-pewter/30 hover:border-brand-bronze/40 transition-all duration-300 overflow-hidden">
+  {coverImageUrl && (
+    <div class="aspect-[16/9] overflow-hidden">
+      <img
+        src={coverImageUrl}
+        alt={title}
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        loading="lazy"
+      />
+    </div>
+  )}
+
+  <div class="p-6 flex flex-col flex-1">
+    {dateStr && (
+      <time
+        datetime={publishedAt}
+        class="text-xs text-brand-pewter tracking-wide uppercase font-mono mb-3 block"
+      >
+        {dateStr}
+      </time>
+    )}
+
+    <h3 class="font-display text-xl font-normal text-brand-midnight leading-snug mb-3 group-hover:text-brand-bronze transition-colors flex-1">
+      {title}
+    </h3>
+
+    {excerpt && (
+      <p class="text-sm text-brand-midnight/60 leading-relaxed mb-4 line-clamp-3">{excerpt}</p>
+    )}
+
+    <a
+      href={`/blog/${slug}`}
+      class="inline-flex items-center gap-2 text-sm text-brand-bronze hover:text-brand-midnight transition-colors mt-auto group/link"
+    >
+      Read Article
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" class="group-hover/link:translate-x-1 transition-transform">
+        <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+</article>

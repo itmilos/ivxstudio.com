@@ -1,0 +1,65 @@
+---
+export const prerender = false;
+export const headers = { 'Cache-Control': 's-maxage=60, stale-while-revalidate=600' };
+
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import BlogCard from '../../components/BlogCard.astro';
+import { getAllBlogPosts } from '../../lib/sanity';
+
+let posts: any[] = [];
+try {
+  posts = await getAllBlogPosts();
+} catch {}
+---
+
+<Base
+  title="Insights — IVX Studio"
+  description="Articles and insights on AI in architecture, digital transformation for firms, and the future of architectural practice."
+>
+  <Nav />
+
+  <section class="bg-brand-midnight grain-overlay pt-36 pb-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="rule-bronze block w-12"></span>
+        <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Insights</span>
+      </div>
+      <h1 class="heading-display text-5xl lg:text-6xl text-brand-sand">
+        From the studio.
+      </h1>
+    </div>
+  </section>
+
+  <section class="bg-brand-sand py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      {posts.length > 0 ? (
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {posts.map((post) => (
+            <BlogCard
+              title={post.title}
+              slug={post.slug.current}
+              excerpt={post.excerpt}
+              coverImageUrl={post.coverImageUrl}
+              publishedAt={post.publishedAt}
+            />
+          ))}
+        </div>
+      ) : (
+        <div class="text-center py-20">
+          <div class="w-12 h-12 mx-auto mb-6 bg-brand-bronze/10 flex items-center justify-center">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none"><line x1="2" y1="2" x2="26" y2="26" stroke="#A38C5E" stroke-width="2" stroke-linecap="round"/><line x1="26" y1="2" x2="2" y2="26" stroke="#A38C5E" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <p class="font-display text-2xl text-brand-midnight mb-3">Articles coming soon.</p>
+          <p class="text-brand-pewter text-sm">Subscribe to get notified when new insights are published.</p>
+          <a href="/resources" class="inline-block mt-6 text-brand-bronze text-sm tracking-wide hover:text-brand-midnight transition-colors">
+            Grab the free AI Readiness Checklist while you wait →
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Footer />
+</Base>

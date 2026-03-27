@@ -1,0 +1,83 @@
+---
+const year = new Date().getFullYear();
+const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL || '#contact';
+---
+
+<footer class="bg-brand-midnight text-brand-sand/70">
+  <div class="max-w-7xl mx-auto px-6 lg:px-12">
+    <span class="rule-bronze block"></span>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 py-16">
+      <!-- Brand -->
+      <div>
+        <div class="flex items-center gap-3 mb-5">
+          <svg width="22" height="22" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <line x1="2" y1="2" x2="26" y2="26" stroke="#A38C5E" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="26" y1="2" x2="2" y2="26" stroke="#A38C5E" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <span class="font-display text-brand-sand text-base tracking-widest uppercase">IVX Studio</span>
+        </div>
+        <p class="text-sm leading-relaxed text-brand-sand/60">
+          AI in Architecture workshops for firm owners and decision makers.<br />
+          Future-proof your practice.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <p class="text-xs tracking-widest uppercase text-brand-bronze mb-5">Navigate</p>
+        <ul class="space-y-3 text-sm">
+          <li><a href="/workshops" class="hover:text-brand-sand transition-colors">Workshops</a></li>
+          <li><a href="/blog" class="hover:text-brand-sand transition-colors">Insights</a></li>
+          <li><a href="/about" class="hover:text-brand-sand transition-colors">About Iva</a></li>
+          <li><a href="/resources" class="hover:text-brand-sand transition-colors">Free Resources</a></li>
+          <li><a href="/contact" class="hover:text-brand-sand transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- CTA -->
+      <div>
+        <p class="text-xs tracking-widest uppercase text-brand-bronze mb-5">Work Together</p>
+        <p class="text-sm mb-5 text-brand-sand/60">
+          Ready to lead your firm into the AI era? Let's talk.
+        </p>
+        <a
+          href={calendlyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block border border-brand-bronze text-brand-bronze text-sm tracking-wide px-5 py-2.5 hover:bg-brand-bronze hover:text-brand-midnight transition-colors"
+        >
+          Book a Discovery Call
+        </a>
+
+        <div class="flex items-center gap-4 mt-8">
+          <a
+            href="https://www.linkedin.com/in/ivavukovic/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-brand-sand/40 hover:text-brand-bronze transition-colors text-xs tracking-wide uppercase"
+            aria-label="LinkedIn"
+          >
+            LinkedIn
+          </a>
+          <span class="text-brand-sand/20">·</span>
+          <a
+            href="https://www.houzz.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-brand-sand/40 hover:text-brand-bronze transition-colors text-xs tracking-wide uppercase"
+            aria-label="Houzz"
+          >
+            Houzz
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <span class="rule-bronze block"></span>
+    <div class="flex flex-col sm:flex-row justify-between items-center py-6 gap-2">
+      <p class="text-xs text-brand-sand/30">&copy; {year} IVX Studio. All rights reserved.</p>
+      <p class="text-xs text-brand-sand/30">Designed and automated for the AI era.</p>
+    </div>
+  </div>
+</footer>

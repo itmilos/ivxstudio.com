@@ -1,0 +1,84 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  format: string;
+  duration: string;
+  excerpt?: string;
+  coverImageUrl?: string;
+  pricing?: { from: number; currency?: string };
+  availability?: boolean;
+}
+
+const {
+  title,
+  slug,
+  format,
+  duration,
+  excerpt,
+  coverImageUrl,
+  pricing,
+  availability = true,
+} = Astro.props;
+
+const formatLabel: Record<string, string> = {
+  'half-day': 'Half-Day Intensive',
+  'full-day': 'Full-Day Workshop',
+  'multi-day': 'Multi-Day Programme',
+};
+---
+
+<article class="group relative bg-brand-sand border border-brand-pewter/30 hover:border-brand-bronze/50 transition-all duration-300 overflow-hidden">
+  {coverImageUrl && (
+    <div class="aspect-video overflow-hidden">
+      <img
+        src={coverImageUrl}
+        alt={title}
+        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+        loading="lazy"
+      />
+    </div>
+  )}
+
+  <div class="p-7">
+    <!-- Format tag -->
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-xs tracking-widest uppercase text-brand-bronze font-mono">
+        {formatLabel[format] || format}
+      </span>
+      {!availability && (
+        <span class="text-xs bg-brand-pewter/20 text-brand-pewter px-2 py-0.5 rounded-sm">Fully Booked</span>
+      )}
+    </div>
+
+    <h3 class="font-display text-2xl font-normal text-brand-midnight leading-tight mb-3 group-hover:text-brand-bronze transition-colors">
+      {title}
+    </h3>
+
+    {excerpt && (
+      <p class="text-sm text-brand-midnight/60 leading-relaxed mb-5 line-clamp-3">{excerpt}</p>
+    )}
+
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-xs text-brand-pewter uppercase tracking-wide">{duration}</p>
+        {pricing && (
+          <p class="text-brand-midnight font-medium mt-0.5">
+            From {pricing.currency || '$'}{pricing.from.toLocaleString()}
+          </p>
+        )}
+      </div>
+
+      <a
+        href={`/workshops/${slug}`}
+        class="inline-flex items-center gap-2 text-sm text-brand-bronze hover:text-brand-midnight transition-colors group/link"
+        aria-label={`View details for ${title}`}
+      >
+        View Details
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="group-hover/link:translate-x-1 transition-transform">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

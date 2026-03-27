@@ -1,0 +1,80 @@
+---
+export const prerender = true;
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>IVX Studio — Email Signature</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'DM Sans', Arial, sans-serif; background: #F5F3EF; padding: 40px; }
+    .card { background: white; border: 1px solid #e5e5e5; padding: 32px; max-width: 600px; margin: 0 auto 40px; }
+    h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.12em; color: #A9A9A9; margin: 0 0 20px; }
+    .sig-wrapper { background: #F5F3EF; padding: 24px; border: 1px solid #e5e5e5; }
+    pre { background: #1F2A44; color: #F5F3EF; padding: 20px; font-size: 12px; overflow-x: auto; margin-top: 20px; border-radius: 2px; }
+    .btn { display: inline-block; background: #1F2A44; color: #F5F3EF; text-decoration: none; padding: 10px 20px; font-size: 13px; cursor: pointer; border: none; margin-top: 16px; }
+    .btn:hover { background: #A38C5E; color: #1F2A44; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>IVX Studio — Email Signature</h2>
+
+  <div class="sig-wrapper" id="preview">
+    <table cellpadding="0" cellspacing="0" border="0" style="font-family:'DM Sans',Arial,sans-serif;max-width:520px;">
+      <tr>
+        <td style="padding:0 0 16px 0;">
+          <table cellpadding="0" cellspacing="0" border="0" style="border-left:3px solid #A38C5E;padding-left:16px;">
+            <tr>
+              <td>
+                <p style="margin:0 0 2px 0;font-size:16px;font-weight:600;color:#1F2A44;">Iva Vukovic</p>
+                <p style="margin:0 0 2px 0;font-size:13px;color:#A38C5E;">AI in Architecture · Workshop Facilitator</p>
+                <p style="margin:0 0 12px 0;font-size:13px;color:#A9A9A9;">IVX Studio</p>
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:12px;"><tr><td style="height:1px;background-color:#A9A9A9;"></td></tr></table>
+                <p style="margin:0 0 8px 0;font-size:12px;color:#3a4460;">
+                  <a href="mailto:hello@ivxstudio.com" style="color:#A38C5E;text-decoration:none;">hello@ivxstudio.com</a>
+                  &nbsp;·&nbsp;
+                  <a href="https://ivxstudio.com" style="color:#A38C5E;text-decoration:none;">ivxstudio.com</a>
+                  &nbsp;·&nbsp;
+                  <a href="https://www.linkedin.com/in/ivavukovic/" style="color:#A38C5E;text-decoration:none;">LinkedIn</a>
+                </p>
+                <table cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-bottom:12px;"><tr><td style="height:1px;background-color:#A9A9A9;"></td></tr></table>
+                <p style="margin:0;font-size:12px;color:#3a4460;">
+                  📅 <a href="https://ivxstudio.com/contact" style="color:#1F2A44;text-decoration:none;font-weight:500;">Book a discovery call</a>
+                  &nbsp;&nbsp;·&nbsp;&nbsp;
+                  📥 <a href="https://ivxstudio.com/resources" style="color:#1F2A44;text-decoration:none;font-weight:500;">Free AI Readiness Checklist</a>
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <p style="font-size:13px;color:#A9A9A9;margin-top:16px;">
+    <strong>Gmail:</strong> Settings → See all settings → Signature → Create new → paste source HTML<br />
+    <strong>Outlook:</strong> New Email → Insert → Signature → Edit → paste HTML source
+  </p>
+
+  <button class="btn" onclick="copySignature()">Copy HTML Source</button>
+  <div id="copy-feedback" style="font-size:12px;color:#A38C5E;margin-top:8px;display:none;">✓ Copied to clipboard!</div>
+</div>
+
+<script>
+function copySignature() {
+  const src = document.getElementById('preview').innerHTML;
+  navigator.clipboard.writeText(src).then(() => {
+    const fb = document.getElementById('copy-feedback');
+    fb.style.display = 'block';
+    setTimeout(() => { fb.style.display = 'none'; }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>

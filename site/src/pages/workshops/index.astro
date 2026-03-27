@@ -1,0 +1,137 @@
+---
+export const prerender = false;
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import WorkshopCard from '../../components/WorkshopCard.astro';
+import { getAllWorkshops } from '../../lib/sanity';
+
+export const headers = {
+  'Cache-Control': 's-maxage=60, stale-while-revalidate=600',
+};
+
+let workshops: any[] = [];
+try {
+  workshops = await getAllWorkshops();
+} catch {
+  // Render with empty state if Sanity not configured
+}
+
+const halfDay = workshops.filter((w) => w.format === 'half-day');
+const fullDay = workshops.filter((w) => w.format === 'full-day');
+const multiDay = workshops.filter((w) => w.format === 'multi-day');
+
+const calendlyUrl = import.meta.env.PUBLIC_CALENDLY_URL || '/contact';
+---
+
+<Base
+  title="AI in Architecture Workshops — IVX Studio"
+  description="In-person AI workshops for architecture firm owners and decision makers. Half-day, full-day, and multi-day formats tailored to your practice."
+>
+  <Nav />
+
+  <!-- Hero -->
+  <section class="bg-brand-midnight grain-overlay pt-36 pb-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="flex items-center gap-4 mb-6">
+        <span class="rule-bronze block w-12"></span>
+        <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Workshops</span>
+      </div>
+      <div class="max-w-2xl">
+        <h1 class="heading-display text-5xl lg:text-6xl text-brand-sand mb-6">
+          Choose your<br />
+          <em class="not-italic text-brand-bronze">format.</em>
+        </h1>
+        <p class="text-brand-sand/65 text-lg leading-relaxed">
+          All workshops are delivered in-person at your firm's offices. Each format is tailored to your team's size, background, and goals.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Format guide -->
+  <section class="bg-brand-sand border-b border-brand-pewter/20 py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12">
+      <div class="grid grid-cols-3 gap-8 text-center">
+        {[
+          { label: 'Half-Day', sub: '4 hours · Introduction' },
+          { label: 'Full-Day', sub: '8 hours · Deep Dive' },
+          { label: 'Multi-Day', sub: '2–3 days · Leadership' },
+        ].map(({ label, sub }) => (
+          <div>
+            <p class="font-display text-lg text-brand-midnight">{label}</p>
+            <p class="text-xs text-brand-pewter mt-0.5">{sub}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshops list -->
+  <section class="bg-brand-sand py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 space-y-20">
+
+      {workshops.length === 0 && (
+        <div class="text-center py-20">
+          <p class="text-brand-pewter text-sm mb-4">Workshops are being prepared.</p>
+          <a href="/contact" class="text-brand-bronze text-sm hover:text-brand-midnight transition-colors">Contact Iva to discuss your needs →</a>
+        </div>
+      )}
+
+      {halfDay.length > 0 && (
+        <div>
+          <div class="flex items-center gap-4 mb-8">
+            <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Half-Day · 4 Hours</span>
+            <span class="rule-bronze flex-1"></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {halfDay.map((w) => (
+              <WorkshopCard title={w.title} slug={w.slug.current} format={w.format} duration={w.duration} excerpt={w.excerpt} coverImageUrl={w.coverImageUrl} pricing={w.pricing} availability={w.availability} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {fullDay.length > 0 && (
+        <div>
+          <div class="flex items-center gap-4 mb-8">
+            <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Full-Day · 8 Hours</span>
+            <span class="rule-bronze flex-1"></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {fullDay.map((w) => (
+              <WorkshopCard title={w.title} slug={w.slug.current} format={w.format} duration={w.duration} excerpt={w.excerpt} coverImageUrl={w.coverImageUrl} pricing={w.pricing} availability={w.availability} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {multiDay.length > 0 && (
+        <div>
+          <div class="flex items-center gap-4 mb-8">
+            <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Multi-Day Programme</span>
+            <span class="rule-bronze flex-1"></span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {multiDay.map((w) => (
+              <WorkshopCard title={w.title} slug={w.slug.current} format={w.format} duration={w.duration} excerpt={w.excerpt} coverImageUrl={w.coverImageUrl} pricing={w.pricing} availability={w.availability} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-brand-midnight grain-overlay py-20">
+    <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
+      <h2 class="heading-display text-4xl text-brand-sand mb-4">Not sure which format is right?</h2>
+      <p class="text-brand-sand/60 mb-8 max-w-md mx-auto">Book a 30-minute call with Iva. She'll help you identify the workshop format that fits your firm's goals and readiness.</p>
+      <a href={calendlyUrl} target="_blank" rel="noopener noreferrer" class="inline-block bg-brand-bronze text-brand-midnight text-sm tracking-widest uppercase px-8 py-4 hover:bg-brand-clay transition-colors">
+        Book a Discovery Call
+      </a>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
