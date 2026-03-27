@@ -95,6 +95,18 @@ import Footer from '../../components/Footer.astro';
 
               <p class="text-xs text-brand-sand/30 text-center">No spam. Unsubscribe anytime.</p>
             </form>
+
+            <!-- Success state (hidden by default) -->
+            <div id="lm-success" class="hidden text-center py-6">
+              <div class="w-10 h-10 mx-auto mb-4 bg-brand-bronze/20 flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A38C5E" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <p class="text-brand-sand font-medium mb-1">You're in!</p>
+              <p class="text-brand-sand/60 text-sm mb-5">A copy is on its way to your inbox.</p>
+              <a href="/resources/checklist" class="inline-flex items-center gap-2 bg-brand-bronze text-brand-midnight text-xs tracking-widest uppercase px-5 py-3 hover:bg-brand-clay transition-colors">
+                Open the Checklist Now →
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -128,11 +140,9 @@ import Footer from '../../components/Footer.astro';
       });
 
       if (res.ok) {
-        if (statusEl) {
-          statusEl.className = 'text-sm text-green-300 bg-green-900/30 border border-green-700/30 px-4 py-3';
-          statusEl.textContent = 'Check your inbox! The checklist is on its way.';
-        }
-        form.reset();
+        form.style.display = 'none';
+        const successEl = document.getElementById('lm-success');
+        if (successEl) successEl.classList.remove('hidden');
       } else {
         throw new Error('error');
       }

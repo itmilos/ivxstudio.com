@@ -1,0 +1,443 @@
+---
+export const prerender = true;
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+---
+
+<Base
+  title="AI Readiness Checklist for Architecture Firms — IVX Studio"
+  description="The complete AI Readiness Checklist for Architecture Firms by Iva Vukovic. Assess your practice, evaluate tools, and build your first 90-day AI adoption plan."
+  noIndex={false}
+>
+  <Nav />
+
+  <!-- Hero -->
+  <section class="bg-brand-midnight grain-overlay pt-36 pb-12">
+    <div class="relative z-10 max-w-4xl mx-auto px-6 lg:px-12">
+      <a href="/resources" class="text-brand-bronze text-xs tracking-widest uppercase font-mono hover:text-brand-clay transition-colors mb-8 inline-block">← Resources</a>
+      <div class="flex items-center gap-4 mb-6">
+        <span class="rule-bronze block w-12"></span>
+        <span class="text-brand-bronze text-xs tracking-widest uppercase font-mono">Free Checklist</span>
+      </div>
+      <h1 class="heading-display text-4xl lg:text-5xl text-brand-sand mb-4">
+        AI Readiness Checklist<br />
+        <em class="not-italic text-brand-clay">for Architecture Firms</em>
+      </h1>
+      <p class="text-brand-sand/60 text-base leading-relaxed max-w-xl mb-8">
+        By Iva Vukovic — IVX Studio<br />
+        Use this framework before committing to any AI tool, training, or transformation initiative.
+      </p>
+      <div class="flex gap-4 flex-wrap">
+        <button
+          onclick="window.print()"
+          class="inline-flex items-center gap-2 bg-brand-bronze text-brand-midnight text-xs tracking-widest uppercase px-6 py-3 hover:bg-brand-clay transition-colors print:hidden"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Print / Save as PDF
+        </button>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 border border-brand-sand/20 text-brand-sand/70 text-xs tracking-widest uppercase px-6 py-3 hover:border-brand-bronze hover:text-brand-bronze transition-colors print:hidden"
+        >
+          Book a Workshop →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Checklist content -->
+  <main class="bg-brand-sand py-16 lg:py-24 print:py-8 print:bg-white">
+    <div class="max-w-4xl mx-auto px-6 lg:px-12 print:px-0">
+
+      <!-- How to use -->
+      <div class="bg-brand-midnight/5 border-l-4 border-brand-bronze px-6 py-5 mb-12 print:border print:border-gray-300 print:bg-gray-50">
+        <p class="text-xs tracking-widest uppercase text-brand-bronze font-mono mb-2">How to Use This Checklist</p>
+        <p class="text-sm text-brand-midnight/70 leading-relaxed">
+          Complete each section honestly with your leadership team. Score yourself 0–2 on each item (0 = not at all, 1 = partially, 2 = fully). Total score at the end tells you which workshop format to start with. This is a starting point — not an audit. Use it to identify your highest-leverage first moves.
+        </p>
+      </div>
+
+      <!-- ─── SECTION 1 ─── -->
+      <section class="mb-14 print:mb-10">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="bg-brand-midnight text-brand-bronze text-xs font-mono tracking-widest px-3 py-1.5 shrink-0">01</span>
+          <h2 class="font-display text-2xl text-brand-midnight">Current State Assessment</h2>
+          <span class="rule-bronze flex-1"></span>
+        </div>
+        <p class="text-sm text-brand-midnight/55 mb-6 leading-relaxed">
+          Honest answers only. This is for your eyes — not a client presentation.
+        </p>
+
+        <div class="space-y-0 border border-brand-pewter/30">
+          {[
+            { q: 'Our firm has a documented technology or digital strategy.', hint: 'Any written plan — even a one-pager — counts.' },
+            { q: 'Our principals and project leads have had a substantive conversation about AI in the last 6 months.', hint: 'Not just "someone mentioned ChatGPT" — an actual strategic discussion.' },
+            { q: 'We know which 3 repetitive tasks in our workflow consume the most non-billable time.', hint: 'Spec sheets, RFIs, meeting notes, image searches, etc.' },
+            { q: 'Our team uses at least one digital design or collaboration tool consistently (BIM, Figma, Notion, etc.).', hint: 'Baseline digital fluency is a prerequisite for AI adoption.' },
+            { q: 'We have someone internally who is curious about AI and would champion adoption.', hint: 'Does not need to be technical — just motivated and trusted.' },
+            { q: 'Our firm\'s principals are open to changing how we do things if the ROI is clear.', hint: 'Resistance at the top is the #1 adoption killer.' },
+            { q: 'We have a rough sense of our annual revenue per staff member.', hint: 'You\'ll need this to calculate ROI of time-saving tools.' },
+            { q: 'We have tried at least one AI tool (ChatGPT, Midjourney, Firefly, etc.) — even informally.', hint: 'Any experience, however brief, counts.' },
+            { q: 'We have a consistent onboarding process for new staff that we could update to include AI tools.', hint: 'New habits are easier to form at the onboarding stage.' },
+            { q: 'Our clients are beginning to ask about AI, BIM, or "digital delivery" capabilities.', hint: 'Market pressure accelerates internal adoption.' },
+            { q: 'We have a project management system or at least consistent folder/file naming conventions.', hint: 'AI tools need structured data to work well.' },
+            { q: 'We can afford to dedicate one staff day per quarter to learning and experimentation.', hint: 'Not budget — time. This is the real resource question.' },
+          ].map((item, i) => (
+            <div class={`grid grid-cols-[auto_1fr_auto] gap-4 items-start px-5 py-4 border-b border-brand-pewter/20 ${i % 2 === 0 ? '' : 'bg-brand-midnight/2'}`}>
+              <span class="text-brand-pewter text-xs font-mono mt-0.5 w-5 shrink-0">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <p class="text-sm text-brand-midnight leading-relaxed mb-0.5">{item.q}</p>
+                <p class="text-xs text-brand-pewter italic">{item.hint}</p>
+              </div>
+              <div class="flex gap-2 shrink-0 pt-0.5">
+                {['0', '1', '2'].map((score) => (
+                  <label class="flex flex-col items-center gap-0.5 cursor-pointer print:hidden">
+                    <input type="radio" name={`s1_q${i}`} value={score} class="accent-[#A38C5E]" />
+                    <span class="text-[10px] text-brand-pewter">{score}</span>
+                  </label>
+                ))}
+                <div class="hidden print:flex gap-1">
+                  {['0', '1', '2'].map((score) => (
+                    <span class="w-5 h-5 border border-gray-400 rounded-sm text-[9px] flex items-center justify-center text-gray-400">{score}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="text-xs text-brand-pewter mt-3 text-right font-mono">Section max: 24 pts</p>
+      </section>
+
+      <!-- ─── SECTION 2 ─── -->
+      <section class="mb-14 print:mb-10">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="bg-brand-midnight text-brand-bronze text-xs font-mono tracking-widest px-3 py-1.5 shrink-0">02</span>
+          <h2 class="font-display text-2xl text-brand-midnight">Tool Evaluation Matrix</h2>
+          <span class="rule-bronze flex-1"></span>
+        </div>
+        <p class="text-sm text-brand-midnight/55 mb-6 leading-relaxed">
+          Use this matrix every time you evaluate a new AI tool. Rate each criterion 1–5. Any tool scoring below 20 total is not worth your team's time right now.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border border-brand-pewter/30">
+            <thead>
+              <tr class="bg-brand-midnight text-brand-sand">
+                <th class="text-left px-4 py-3 font-normal text-xs tracking-wide">Criterion</th>
+                <th class="text-left px-4 py-3 font-normal text-xs tracking-wide w-64">What to Ask</th>
+                <th class="text-center px-4 py-3 font-normal text-xs tracking-wide w-20">Score (1–5)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { criterion: 'Time Savings', question: 'How many hours per project does this realistically save?' },
+                { criterion: 'Learning Curve', question: 'Can a non-technical architect use it within one day?' },
+                { criterion: 'Output Quality', question: 'Is the output usable without significant rework?' },
+                { criterion: 'Integration', question: 'Does it fit into our existing software stack (BIM, CAD, PM)?' },
+                { criterion: 'Data Privacy', question: 'Are client drawings, specs, and data safe and not used for training?' },
+                { criterion: 'Cost vs. ROI', question: 'Is the monthly cost justified by hours saved in the first 30 days?' },
+                { criterion: 'Vendor Stability', question: 'Is this a funded company or a tool that might disappear?' },
+              ].map((row, i) => (
+                <tr class={i % 2 === 0 ? 'bg-white' : 'bg-brand-sand/50'}>
+                  <td class="px-4 py-3 font-medium text-brand-midnight border-b border-brand-pewter/15">{row.criterion}</td>
+                  <td class="px-4 py-3 text-brand-midnight/60 border-b border-brand-pewter/15 text-xs leading-relaxed">{row.question}</td>
+                  <td class="px-4 py-3 text-center border-b border-brand-pewter/15">
+                    <span class="inline-block w-12 h-7 border border-brand-pewter/40 print:border-gray-400"></span>
+                  </td>
+                </tr>
+              ))}
+              <tr class="bg-brand-midnight/5">
+                <td class="px-4 py-3 font-medium text-brand-midnight" colspan="2">Total Score</td>
+                <td class="px-4 py-3 text-center">
+                  <span class="inline-block w-12 h-7 border-2 border-brand-bronze print:border-gray-800"></span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-4 grid grid-cols-3 gap-4 text-xs text-brand-pewter">
+          <div class="bg-red-50 border border-red-200 px-3 py-2">
+            <p class="font-medium text-red-700">7–14: Skip it</p>
+            <p class="text-red-600">Not worth the disruption right now.</p>
+          </div>
+          <div class="bg-yellow-50 border border-yellow-200 px-3 py-2">
+            <p class="font-medium text-yellow-700">15–24: Pilot with one person</p>
+            <p class="text-yellow-600">Test before rolling out to the team.</p>
+          </div>
+          <div class="bg-green-50 border border-green-200 px-3 py-2">
+            <p class="font-medium text-green-700">25–35: High priority</p>
+            <p class="text-green-600">Build this into your standard workflow.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── SECTION 3 ─── -->
+      <section class="mb-14 print:mb-10">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="bg-brand-midnight text-brand-bronze text-xs font-mono tracking-widest px-3 py-1.5 shrink-0">03</span>
+          <h2 class="font-display text-2xl text-brand-midnight">Priority Map</h2>
+          <span class="rule-bronze flex-1"></span>
+        </div>
+        <p class="text-sm text-brand-midnight/55 mb-6 leading-relaxed">
+          Not every workflow is worth automating. Prioritise by effort vs. impact. Mark each area High / Medium / Low for both how painful it currently is and how repetitive it is.
+        </p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border border-brand-pewter/30">
+            <thead>
+              <tr class="bg-brand-midnight text-brand-sand">
+                <th class="text-left px-4 py-3 font-normal text-xs tracking-wide">Workflow Area</th>
+                <th class="text-center px-4 py-3 font-normal text-xs tracking-wide">Pain Level</th>
+                <th class="text-center px-4 py-3 font-normal text-xs tracking-wide">Frequency</th>
+                <th class="text-center px-4 py-3 font-normal text-xs tracking-wide">AI Tool Exists?</th>
+                <th class="text-center px-4 py-3 font-normal text-xs tracking-wide">Priority</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                'Writing project specifications / specs',
+                'Responding to RFIs and RFPs',
+                'Meeting notes and action items',
+                'Code compliance research',
+                'Design visualisation / rendering',
+                'Image sourcing (materials, precedents)',
+                'Client report writing',
+                'Social media and marketing content',
+                'Internal knowledge base / SOPs',
+                'Project scheduling and resource planning',
+              ].map((workflow, i) => (
+                <tr class={i % 2 === 0 ? 'bg-white' : 'bg-brand-sand/50'}>
+                  <td class="px-4 py-3 text-brand-midnight border-b border-brand-pewter/15 text-xs">{workflow}</td>
+                  <td class="px-4 py-3 text-center border-b border-brand-pewter/15">
+                    <span class="inline-block w-16 h-6 border border-brand-pewter/40 print:border-gray-400 text-xs leading-6 text-center text-brand-pewter">H/M/L</span>
+                  </td>
+                  <td class="px-4 py-3 text-center border-b border-brand-pewter/15">
+                    <span class="inline-block w-16 h-6 border border-brand-pewter/40 print:border-gray-400 text-xs leading-6 text-center text-brand-pewter">H/M/L</span>
+                  </td>
+                  <td class="px-4 py-3 text-center border-b border-brand-pewter/15">
+                    <span class="inline-block w-12 h-6 border border-brand-pewter/40 print:border-gray-400 text-xs leading-6 text-center text-brand-pewter">Y/N/?</span>
+                  </td>
+                  <td class="px-4 py-3 text-center border-b border-brand-pewter/15">
+                    <span class="inline-block w-16 h-6 border border-brand-pewter/40 print:border-gray-400"></span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-brand-pewter mt-3 italic">
+          Highest-priority targets: High pain + High frequency + AI tool exists = start here.
+        </p>
+      </section>
+
+      <!-- ─── SECTION 4 ─── -->
+      <section class="mb-14 print:mb-10">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="bg-brand-midnight text-brand-bronze text-xs font-mono tracking-widest px-3 py-1.5 shrink-0">04</span>
+          <h2 class="font-display text-2xl text-brand-midnight">Risk &amp; Resistance Guide</h2>
+          <span class="rule-bronze flex-1"></span>
+        </div>
+        <p class="text-sm text-brand-midnight/55 mb-6 leading-relaxed">
+          The biggest barrier to AI adoption is not budget or technology — it's people. Check which blockers exist in your firm and read the response.
+        </p>
+
+        <div class="space-y-0 border border-brand-pewter/30">
+          {[
+            {
+              blocker: '"AI will replace our jobs."',
+              response: 'Frame it correctly from the start: AI replaces tasks, not roles. The architects who use AI will displace the architects who don\'t. Your job as principal is to make your team more competitive, not more threatened.',
+            },
+            {
+              blocker: '"Our clients won\'t accept AI-generated work."',
+              response: 'Most clients don\'t know or care which tool produced a spec — they care about accuracy and speed. Start with internal-only tools (meeting notes, research) where AI never touches client deliverables.',
+            },
+            {
+              blocker: '"We don\'t have time to learn new tools."',
+              response: 'This is the adoption paradox. The tools that save the most time require the most upfront learning. The solution is to assign one person to own each tool — not everyone learns everything at once.',
+            },
+            {
+              blocker: '"We tried ChatGPT and the output wasn\'t good enough."',
+              response: 'Generic prompts produce generic results. AI tools for architecture require specific, contextual prompting. A one-day workshop changes this completely — the tool is the same, the operator is different.',
+            },
+            {
+              blocker: '"We\'re worried about client data and confidentiality."',
+              response: 'Legitimate concern. The answer is not to avoid AI — it\'s to choose tools with clear data policies and to never input proprietary client data into consumer AI tools. There are professional-grade solutions for this.',
+            },
+            {
+              blocker: '"Our senior architects won\'t adapt."',
+              response: 'Start with the team members who are curious and willing. Early wins create proof. Proof creates peer pressure. Peer pressure creates adoption. You rarely need to mandate — you need to demonstrate.',
+            },
+          ].map((item, i) => (
+            <div class={`px-5 py-5 border-b border-brand-pewter/20 ${i % 2 === 0 ? '' : 'bg-brand-midnight/2'}`}>
+              <div class="flex items-start gap-3 mb-2">
+                <span class="text-brand-clay shrink-0 mt-0.5">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </span>
+                <p class="text-sm font-medium text-brand-midnight italic">{item.blocker}</p>
+                <label class="ml-auto shrink-0 flex items-center gap-1.5 text-xs text-brand-pewter cursor-pointer print:hidden">
+                  <input type="checkbox" class="accent-[#A38C5E]" />
+                  Present in our firm
+                </label>
+              </div>
+              <p class="text-sm text-brand-midnight/60 leading-relaxed pl-5">{item.response}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── SECTION 5 ─── -->
+      <section class="mb-14 print:mb-10">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="bg-brand-midnight text-brand-bronze text-xs font-mono tracking-widest px-3 py-1.5 shrink-0">05</span>
+          <h2 class="font-display text-2xl text-brand-midnight">First 90 Days Template</h2>
+          <span class="rule-bronze flex-1"></span>
+        </div>
+        <p class="text-sm text-brand-midnight/55 mb-6 leading-relaxed">
+          A minimal viable adoption plan. Realistic for a firm of any size. Requires zero IT department and roughly one hour per week from one designated person.
+        </p>
+
+        <div class="space-y-6">
+          {[
+            {
+              phase: 'Days 1–30',
+              label: 'Explore',
+              color: 'border-brand-clay',
+              tasks: [
+                'Identify your AI champion (one person, not a committee)',
+                'Complete Sections 1–3 of this checklist with your leadership team',
+                'Choose one high-priority workflow from Section 3 to pilot',
+                'Sign up for one AI tool (free tier) relevant to that workflow',
+                'Champion spends 30 min/day for two weeks learning the tool',
+                'Champion presents findings to leadership at end of month',
+              ],
+            },
+            {
+              phase: 'Days 31–60',
+              label: 'Pilot',
+              color: 'border-brand-bronze',
+              tasks: [
+                'Run the chosen workflow through the AI tool on one real project',
+                'Track time saved vs. time invested — document it',
+                'Identify the one thing that would make the output better',
+                'Refine the process based on that finding',
+                'If the pilot shows positive ROI, invite one more team member',
+                'Hold a 30-minute share-out: what worked, what didn\'t',
+              ],
+            },
+            {
+              phase: 'Days 61–90',
+              label: 'Embed',
+              color: 'border-brand-pewter',
+              tasks: [
+                'Update your onboarding process to include the new tool',
+                'Document the standard prompt or workflow in a shared file',
+                'Identify the second workflow to pilot (repeat the cycle)',
+                'Set a monthly "AI check-in" — 30 minutes to share what the team has found',
+                'Evaluate whether a half-day or full-day workshop would accelerate adoption',
+                'Celebrate the first tangible win — it matters more than you think',
+              ],
+            },
+          ].map(({ phase, label, color, tasks }) => (
+            <div class={`border-l-4 ${color} pl-6`}>
+              <div class="flex items-baseline gap-3 mb-3">
+                <span class="text-xs font-mono tracking-widest uppercase text-brand-pewter">{phase}</span>
+                <h3 class="font-display text-xl text-brand-midnight">{label}</h3>
+              </div>
+              <ul class="space-y-2">
+                {tasks.map((task, i) => (
+                  <li class="flex items-start gap-3">
+                    <label class="flex items-start gap-3 cursor-pointer group print:hidden w-full">
+                      <input type="checkbox" class="mt-0.5 accent-[#A38C5E] shrink-0" />
+                      <span class="text-sm text-brand-midnight/70 leading-relaxed group-hover:text-brand-midnight transition-colors">{task}</span>
+                    </label>
+                    <span class="hidden print:flex items-start gap-3 w-full">
+                      <span class="w-4 h-4 border border-gray-400 shrink-0 mt-0.5"></span>
+                      <span class="text-sm text-gray-700 leading-relaxed">{task}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── SCORE GUIDE ─── -->
+      <section class="mb-14 print:mb-10">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="bg-brand-midnight text-brand-bronze text-xs font-mono tracking-widest px-3 py-1.5 shrink-0">06</span>
+          <h2 class="font-display text-2xl text-brand-midnight">Scoring Guide</h2>
+          <span class="rule-bronze flex-1"></span>
+        </div>
+        <p class="text-sm text-brand-midnight/55 mb-6">Add up your scores from Section 1 (12 questions, max 24 points). Use your total to find the right starting point.</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-0 border border-brand-pewter/30">
+          {[
+            {
+              range: '0 – 8 pts',
+              label: 'Starting Point',
+              sub: 'Half-Day Intro Workshop',
+              desc: 'Your firm is at the beginning of the digital adoption curve. The Half-Day workshop builds the foundation: AI literacy, tool awareness, and a clear first-step roadmap.',
+              bg: 'bg-brand-sand',
+            },
+            {
+              range: '9 – 16 pts',
+              label: 'Ready to Pilot',
+              sub: 'Full-Day Workshop',
+              desc: 'You have the foundations in place. The Full-Day workshop goes hands-on: your team evaluates real tools, maps your specific workflows, and leaves with a 90-day plan they built themselves.',
+              bg: 'bg-brand-midnight/5',
+            },
+            {
+              range: '17 – 24 pts',
+              label: 'Leadership Mode',
+              sub: 'Multi-Day Programme',
+              desc: 'You\'re ahead of most firms. The Multi-Day Programme is about strategy, not basics: leading AI culture change, competitive positioning, and building AI capability as a firm-wide asset.',
+              bg: 'bg-brand-midnight text-brand-sand',
+            },
+          ].map(({ range, label, sub, desc, bg }) => (
+            <div class={`${bg} p-7 border-b sm:border-b-0 sm:border-r border-brand-pewter/30 last:border-0`}>
+              <p class="text-xs font-mono tracking-widest text-brand-bronze mb-1">{range}</p>
+              <p class={`font-display text-lg mb-0.5 ${bg.includes('midnight') && !bg.includes('/') ? 'text-brand-sand' : 'text-brand-midnight'}`}>{label}</p>
+              <p class="text-xs text-brand-bronze mb-3">{sub}</p>
+              <p class={`text-xs leading-relaxed ${bg.includes('midnight') && !bg.includes('/') ? 'text-brand-sand/60' : 'text-brand-midnight/55'}`}>{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ─── CTA ─── -->
+      <div class="bg-brand-bronze p-10 text-center print:hidden">
+        <p class="text-brand-midnight text-xs tracking-widest uppercase font-mono mb-3">Ready for the Next Step?</p>
+        <h2 class="font-display text-3xl text-brand-midnight mb-3">Book a discovery call with Iva.</h2>
+        <p class="text-brand-midnight/70 text-sm mb-6 max-w-md mx-auto">
+          30 minutes. No commitment. Iva will look at your checklist score and tell you exactly which workshop format fits your firm's situation.
+        </p>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 bg-brand-midnight text-brand-sand text-sm tracking-widest uppercase px-8 py-4 hover:bg-brand-midnight/80 transition-colors"
+        >
+          Book a Discovery Call →
+        </a>
+      </div>
+
+      <!-- Print footer -->
+      <div class="hidden print:block mt-12 pt-6 border-t border-gray-300 text-center">
+        <p class="text-xs text-gray-500">IVX Studio — AI in Architecture Workshops · ivxstudio.com · hello@ivxstudio.com</p>
+        <p class="text-xs text-gray-400 mt-1">© IVX Studio. Share freely with attribution. Book a workshop: ivxstudio.com/contact</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="print:hidden">
+    <Footer />
+  </div>
+</Base>
+
+<style>
+  @media print {
+    nav, .print\:hidden { display: none !important; }
+    body { background: white; }
+    .grain-overlay::after { display: none; }
+  }
+</style>
